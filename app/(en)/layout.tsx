@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { en } from "../i18n/en";
 import { primaryFont } from "../i18n/font";
-import { SITE_URL } from "../lib/site";
+import { GA_MEASUREMENT_ID, SITE_URL } from "../lib/site";
 import "../globals.css";
 
 /** The navy of the header, so the phone's browser bar matches the page. */
@@ -17,6 +18,7 @@ export default function EnglishRootLayout({ children }: Readonly<{ children: Rea
   return (
     <html lang="en">
       <body className={primaryFont.variable}>{children}</body>
+      <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
     </html>
   );
 }
