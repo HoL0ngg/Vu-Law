@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { Dictionary, Locale } from "../i18n/config";
 import { localePath } from "../i18n/routes";
-import { SITE_NAME, absoluteUrl } from "./site";
+import { absoluteUrl, siteNameFor } from "./site";
 
 /**
  * Search and sharing metadata shared by every ordinary page: a self-referencing canonical
@@ -34,12 +34,12 @@ export function pageMetadata({ title, description, path, locale, noindex }: Page
     },
     openGraph: {
       type: "website",
-      siteName: SITE_NAME,
+      siteName: siteNameFor(locale),
       title,
       description,
       url,
       locale: locale === "vi" ? "vi_VN" : "en_GB",
-      images: [{ url: absoluteUrl("/images/logo.png"), width: 480, height: 410, alt: SITE_NAME }],
+      images: [{ url: absoluteUrl("/images/logo.png"), width: 480, height: 410, alt: siteNameFor(locale) }],
     },
     twitter: { card: "summary", title, description },
   };

@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties, type FormEvent } from "react";
 import type { Dictionary } from "../i18n/config";
+import { trackContact } from "../lib/analytics";
 
 const stagger = (index: number) => ({ "--d": index }) as CSSProperties;
 
@@ -29,6 +30,10 @@ export default function ContactEnquiryForm({ form }: ContactEnquiryFormProps) {
       });
 
       if (!response.ok) throw new Error("Contact submission failed");
+      // Counted only once the server has accepted the enquiry. The chosen practice area is a
+      // fixed option from the form, not something the visitor typed.
+      const area = new FormData(formElement).get("area");
+      trackContact("generate_lead", { form_name: "contact", ...(typeof area === "string" && area ? { practice_area: area } : {}) });
       formElement.reset();
       setStatus("success");
     } catch {

@@ -16,7 +16,7 @@ export default function ExpertisePageView({ dictionary, locale = "en" }: Experti
   const page = dictionary.expertisePage;
 
   return (
-    <PageFrame dictionary={dictionary} locale={locale}>
+    <PageFrame dictionary={dictionary} locale={locale} breadcrumb={[{ name: dictionary.navigation.expertise, path: routePath("expertise", locale) }]}>
       <PageHero view="expertise" title={dictionary.pages.expertise} paragraphs={[page.intro]}>
         <Link className="text-link" href={routePath("contact", locale)}>
           {page.lawyersCta}<span aria-hidden="true">→</span>

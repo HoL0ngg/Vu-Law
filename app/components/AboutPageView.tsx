@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Dictionary, Locale } from "../i18n/config";
+import { routePath } from "../i18n/routes";
 import PageFrame from "./PageFrame";
 import PageHero from "./PageHero";
 import ReadingBand from "./ReadingBand";
@@ -21,7 +22,7 @@ export default function AboutPageView({ dictionary, locale = "en" }: AboutPageVi
   ];
 
   return (
-    <PageFrame dictionary={dictionary} locale={locale}>
+    <PageFrame dictionary={dictionary} locale={locale} breadcrumb={[{ name: dictionary.navigation.about, path: routePath("about", locale) }]}>
       {/* The first opening paragraph leads; the others follow in the band below. */}
       <PageHero view="firm" title={about.title} openingTitle={about.openingTitle} paragraphs={about.opening.slice(0, 1)} />
 

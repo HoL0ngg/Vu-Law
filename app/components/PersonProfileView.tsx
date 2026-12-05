@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { Dictionary, Locale } from "../i18n/config";
-import { routePath } from "../i18n/routes";
+import { personPath, routePath } from "../i18n/routes";
 import { isPlaceholder, mailHref, telHref } from "../lib/contact";
 import PageFrame from "./PageFrame";
 import Portrait from "./Portrait";
@@ -27,13 +27,20 @@ export default function PersonProfileView({ dictionary, member, locale = "en" }:
   const email = member.email || footer.email;
 
   return (
-    <PageFrame dictionary={dictionary} locale={locale}>
+    <PageFrame
+      dictionary={dictionary}
+      locale={locale}
+      breadcrumb={[
+        { name: dictionary.navigation.people, path: routePath("people", locale) },
+        { name: member.profileName || member.name, path: personPath(member.slug, locale) },
+      ]}
+    >
       <section className="profile-hero">
         <div className="about-hero-image" aria-hidden="true" />
         <div className="about-hero-shade" />
         <div className="profile-hero-copy">
+          {/* First screen: no reveal classes, it fades in from CSS (end of globals.css). */}
           <Portrait
-            className="reveal-zoom"
             src={member.photo}
             alt={member.photoAlt || page.portraitAlt}
             initials={member.initials}
@@ -41,8 +48,8 @@ export default function PersonProfileView({ dictionary, member, locale = "en" }:
             priority
           />
           <div>
-            <p className="lawyer-role reveal" style={stagger(1)}>{member.role}</p>
-            <h1 className="reveal-line" style={stagger(2)}>
+            <p className="lawyer-role">{member.role}</p>
+            <h1>
               {member.profileName || member.name}
               {member.nameAlt ? <><br />{member.nameAlt}</> : null}
             </h1>

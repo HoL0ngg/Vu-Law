@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import ContactClickTracking from "../components/ContactClickTracking";
 import { en } from "../i18n/en";
 import { primaryFont } from "../i18n/font";
 import { GA_MEASUREMENT_ID, SITE_URL } from "../lib/site";
@@ -19,6 +20,7 @@ export default function EnglishRootLayout({ children }: Readonly<{ children: Rea
     <html lang="en">
       <body className={primaryFont.variable}>{children}</body>
       <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
+      <ContactClickTracking />
     </html>
   );
 }

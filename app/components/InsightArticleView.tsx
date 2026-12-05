@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { Dictionary, Locale } from "../i18n/config";
 import { formatArticleDate, summaryOf, type Article, type ArticleBlock, type ArticleLocale } from "../content/insights";
@@ -7,8 +6,6 @@ import { SITE_NAME, absoluteUrl } from "../lib/site";
 import { breadcrumbJsonLd } from "../lib/structured-data";
 import JsonLd from "./JsonLd";
 import PageFrame from "./PageFrame";
-
-const stagger = (index: number) => ({ "--d": index }) as CSSProperties;
 
 type InsightArticleViewProps = {
   dictionary: Dictionary;
@@ -86,18 +83,21 @@ export default function InsightArticleView({ dictionary, article, locale = "en" 
         <header className="article-hero">
           <div className="about-hero-image" aria-hidden="true" />
           <div className="about-hero-shade" />
+          {/* No reveal classes in the first screen: the headline is usually the largest paint, and
+              waiting for the reveal script delayed it by seconds on phones. It fades in from CSS
+              instead (see "First screen without the reveal script" at the end of globals.css). */}
           <div className="article-hero-copy">
-            <Link className="article-back reveal" href={routePath("insights", locale)}>
+            <Link className="article-back" href={routePath("insights", locale)}>
               <span aria-hidden="true">←</span>{dictionary.navigation.insights}
             </Link>
-            <p className="article-meta reveal" style={stagger(1)}>
+            <p className="article-meta">
               <span>{category}</span>
               <time dateTime={article.publishedAt}>{formatArticleDate(article.publishedAt, locale)}</time>
             </p>
-            {text.kicker?.map((line) => <p className="article-kicker reveal" key={line} style={stagger(1)}>{line}</p>)}
-            <h1 className="reveal-line" style={stagger(1)}>{text.title}</h1>
-            {text.topic ? <p className="article-topic reveal" style={stagger(2)}>{text.topic}</p> : null}
-            {text.subtitle ? <p className="article-standfirst reveal" style={stagger(3)}>{text.subtitle}</p> : null}
+            {text.kicker?.map((line) => <p className="article-kicker" key={line}>{line}</p>)}
+            <h1>{text.title}</h1>
+            {text.topic ? <p className="article-topic">{text.topic}</p> : null}
+            {text.subtitle ? <p className="article-standfirst">{text.subtitle}</p> : null}
           </div>
         </header>
 

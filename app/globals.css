@@ -3234,3 +3234,49 @@ html[lang="vi"] .page-hero h1 {
   background-position: 12% 62%;
   background-size: 125%;
 }
+
+/* --- First screen without the reveal script (2026-12-05) ------------------------------
+   The article and lawyer-profile heroes used the scroll reveal, so their headline stayed
+   invisible until the page's JavaScript had loaded and run. The headline is the largest
+   paint on those pages, and an SEO audit measured it at about 5 s on a phone. They now fade
+   in from CSS like the inner-page heroes (`page-hero-in`), which starts with the first paint. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes first-screen-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .article-hero-copy > *,
+  .profile-hero-copy > * {
+    animation: first-screen-in 0.7s var(--ease) both;
+  }
+
+  .article-hero-copy > h1,
+  .profile-hero-copy > div {
+    animation-delay: 0.08s;
+  }
+}
+
+/* --- Lighter hero photograph on phones (2026-12-05) ------------------------------------
+   The columns photograph is the largest paint on most pages. Up to 900 px wide a 1280 px
+   copy is used (36 KB instead of 93 KB); it sits under a dark shade, so the difference does
+   not show. PageFrame preloads the same file at the same breakpoint. */
+@media (max-width: 900px) {
+  .about-hero-image,
+  .approach-image {
+    background-image: url("/images/courthouse-hero-1280.webp");
+  }
+
+  .placeholder-page {
+    background-image:
+      linear-gradient(rgba(13, 27, 42, 0.82), rgba(13, 27, 42, 0.96)),
+      url("/images/courthouse-hero-1280.webp");
+  }
+}

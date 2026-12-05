@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { Dictionary, Locale } from "../i18n/config";
 import { formatArticleDate, getArticlesFor, summaryOf } from "../content/insights";
-import { insightPath } from "../i18n/routes";
+import { insightPath, routePath } from "../i18n/routes";
 import ArticleArt from "./ArticleArt";
 import PageFrame from "./PageFrame";
 import PageHero from "./PageHero";
@@ -20,7 +20,7 @@ export default async function InsightsPageView({ dictionary, locale = "en" }: In
   const hasArticles = insightArticles.length > 0;
 
   return (
-    <PageFrame dictionary={dictionary} locale={locale}>
+    <PageFrame dictionary={dictionary} locale={locale} breadcrumb={[{ name: dictionary.navigation.insights, path: routePath("insights", locale) }]}>
       <PageHero view="insights" title={page.heading} compact />
 
       {hasArticles ? (
@@ -30,7 +30,8 @@ export default async function InsightsPageView({ dictionary, locale = "en" }: In
               const text = article[locale]!;
               const href = insightPath(article.slug, locale);
               return (
-                <article className="insight-card reveal" key={article.slug} style={stagger(index)}>
+                // The first card is on the first screen, so it does not wait for the reveal script.
+                <article className={index === 0 ? "insight-card" : "insight-card reveal"} key={article.slug} style={stagger(index)}>
                   <Link className="insight-art-link" href={href} tabIndex={-1} aria-hidden="true">
                     <ArticleArt article={article} index={index} />
                   </Link>

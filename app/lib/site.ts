@@ -3,6 +3,11 @@ export const SITE_URL = "https://www.integritasvulegal.com";
 
 export const SITE_NAME = "Integritas Vu Legal";
 
+/** The firm name as each language writes it (AGENTS.md rule 8: the Vietnamese keeps the "ũ"). */
+export function siteNameFor(locale: "en" | "vi"): string {
+  return locale === "vi" ? "Integritas Vũ Legal" : SITE_NAME;
+}
+
 /** `/insights/x` -> `https://www.integritasvulegal.com/insights/x` */
 export function absoluteUrl(path: string): string {
   return `${SITE_URL}${path === "/" ? "" : path}`;

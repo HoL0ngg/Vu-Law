@@ -85,7 +85,24 @@ type Scaffold<T> = T extends string
 
 export const vi = {
   locale: "vi",
-  // TODO(client): Vietnamese metadata, brand and page-title copy is still pending.
+  // Page titles (browser tab and search results). Until 2026-12-05 /vi showed the English
+  // titles, so each English page and its Vietnamese twin had the same title. Each one is the
+  // Client's own Vietnamese menu or footer label plus the firm name as the Vietnamese pages
+  // spell it (the hero eyebrow); nothing is written here. TODO(client): longer, more
+  // descriptive titles need the Client's wording.
+  meta: {
+    defaultTitle: "Integritas Vũ Legal",
+    aboutTitle: "Về Chúng Tôi | Integritas Vũ Legal",
+    expertiseTitle: "Chuyên Môn | Integritas Vũ Legal",
+    peopleTitle: "Đội Ngũ | Integritas Vũ Legal",
+    insightsTitle: "Nhận định | Integritas Vũ Legal",
+    careersTitle: "Cơ Hội Nghề Nghiệp | Integritas Vũ Legal",
+    contactTitle: "Liên Hệ | Integritas Vũ Legal",
+    experienceTitle: "Kinh nghiệm | Integritas Vũ Legal",
+    termsTitle: "Điều khoản sử dụng | Integritas Vũ Legal",
+    privacyTitle: "Chính sách bảo mật | Integritas Vũ Legal",
+    legalDisclaimerTitle: "Miễn trừ trách nhiệm | Integritas Vũ Legal",
+  },
   navigation: {
     label: "Điều hướng",
     // Approved by the site owner, not taken from the Client's document - their Vietnamese

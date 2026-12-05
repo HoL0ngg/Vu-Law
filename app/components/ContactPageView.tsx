@@ -19,7 +19,7 @@ export default function ContactPageView({ dictionary, locale = "en" }: ContactPa
   const form = page.form;
 
   return (
-    <PageFrame dictionary={dictionary} locale={locale}>
+    <PageFrame dictionary={dictionary} locale={locale} breadcrumb={[{ name: dictionary.navigation.contact, path: routePath("contact", locale) }]}>
       <PageHero view="contact" title={page.heading} paragraphs={page.paragraphs} />
 
       <section className="contact-lawyer section-paper">

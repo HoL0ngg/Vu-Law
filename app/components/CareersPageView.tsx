@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Dictionary, Locale } from "../i18n/config";
+import { routePath } from "../i18n/routes";
 import PageFrame from "./PageFrame";
 import PageHero from "./PageHero";
 import { isPlaceholder, mailHref } from "../lib/contact";
@@ -15,7 +16,7 @@ export default function CareersPageView({ dictionary, locale = "en" }: CareersPa
   const page = dictionary.careersPage;
 
   return (
-    <PageFrame dictionary={dictionary} locale={locale}>
+    <PageFrame dictionary={dictionary} locale={locale} breadcrumb={[{ name: dictionary.navigation.careers, path: routePath("careers", locale) }]}>
       <PageHero view="careers" title={page.heading} />
 
       <section className="careers section-paper">

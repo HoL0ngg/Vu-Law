@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { Dictionary, Locale } from "../i18n/config";
-import { personPath } from "../i18n/routes";
+import { personPath, routePath } from "../i18n/routes";
 import PageFrame from "./PageFrame";
 import PageHero from "./PageHero";
 import ReadingBand from "./ReadingBand";
@@ -23,7 +23,7 @@ export default function PeoplePageView({ dictionary, locale = "en" }: PeoplePage
   const page = dictionary.peoplePage;
 
   return (
-    <PageFrame dictionary={dictionary} locale={locale}>
+    <PageFrame dictionary={dictionary} locale={locale} breadcrumb={[{ name: dictionary.navigation.people, path: routePath("people", locale) }]}>
       <PageHero view="people" title={dictionary.pages.people} paragraphs={page.paragraphs.slice(0, 1)} />
 
       {/* The remaining paragraphs sit beside the two portraits (from 1280 px; below that the

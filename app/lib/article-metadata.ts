@@ -3,7 +3,19 @@ import { summaryOf, type Article } from "../content/insights";
 import { insightPath } from "../i18n/routes";
 import type { Locale } from "../i18n/config";
 import { coverImageUrl } from "./cover-image";
-import { SITE_NAME, absoluteUrl } from "./site";
+import { absoluteUrl, siteNameFor } from "./site";
+
+/**
+ * The page title of an article without a `seoTitle` of its own: the headline, with the firm
+ * name after it only when there is room. The headlines run to 50-130 characters and search
+ * results show about 60, so the suffix only pushed the end of the headline further out of
+ * sight (Google adds the site name by itself). The headline is never shortened or reworded:
+ * a shorter title must come from the Client, as `seoTitle` in the article file.
+ */
+function articleTitle(headline: string, locale: Locale): string {
+  const withName = `${headline} | ${siteNameFor(locale)}`;
+  return withName.length <= 65 ? withName : headline;
+}
 
 /**
  * Search and social metadata for one article in one language: canonical URL, hreflang pair,
@@ -18,7 +30,7 @@ export function articleMetadata(article: Article, locale: Locale): Metadata {
   const image = article.coverImage ? coverImageUrl(article.coverImage, 1200, 630, true) : absoluteUrl("/images/logo.png");
 
   return {
-    title: text.seoTitle ?? `${text.title} | ${SITE_NAME}`,
+    title: text.seoTitle ?? articleTitle(text.title, locale),
     description,
     alternates: {
       canonical: absoluteUrl(path),
@@ -32,7 +44,7 @@ export function articleMetadata(article: Article, locale: Locale): Metadata {
     },
     openGraph: {
       type: "article",
-      siteName: SITE_NAME,
+      siteName: siteNameFor(locale),
       title: text.title,
       description,
       url: absoluteUrl(path),
