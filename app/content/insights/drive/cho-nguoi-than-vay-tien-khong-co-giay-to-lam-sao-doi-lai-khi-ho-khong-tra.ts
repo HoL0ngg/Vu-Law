@@ -13,7 +13,7 @@ export const choNguoiThanVayTienKhongCoGiayToLamSaoDoiLaiKhiHoKhongTra: Article 
   category: 1,
   coverImage: "/images/blog/cho-nguoi-than-vay-tien-khong-co-giay-to-lam-sao-doi-lai-khi-ho-khong-tra.jpg",
   vi: {
-    "title": "CHO NGƯỜI THÂN VAY TIỀN KHÔNG CÓ GIẤY TỜ: LÀM SAO ĐÒI LẠI KHI HỌ KHÔNG TRẢ?",
+    "title": "CHO VAY TIỀN KHÔNG CÓ GIẤY TỜ: LÀM SAO ĐÒI LẠI KHI NGƯỜI VAY KHÔNG TRẢ?",
     "blocks": [
       {
         "type": "p",
@@ -139,7 +139,7 @@ export const choNguoiThanVayTienKhongCoGiayToLamSaoDoiLaiKhiHoKhongTra: Article 
     ]
   },
   en: {
-    "title": "LENDING MONEY TO RELATIVES WITHOUT WRITTEN DOCUMENTS: HOW TO RECOVER IT WHEN THEY DEFAULT?",
+    "title": "LENDING MONEY WITHOUT WRITTEN DOCUMENTS: HOW TO RECOVER IT WHEN THE BORROWER DEFAULT?",
     "blocks": [
       {
         "type": "p",
