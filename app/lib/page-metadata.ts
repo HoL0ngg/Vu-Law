@@ -67,7 +67,7 @@ export function describePage(page: DescribedPage, dictionary: Dictionary): strin
     case "home":
       return snippet(dictionary.home.hero.paragraphs[0]);
     case "about":
-      return snippet(dictionary.about.opening[0]);
+      return dictionary.meta.aboutDescription || snippet(dictionary.about.opening[0]);
     case "expertise":
       return snippet(dictionary.expertisePage.intro);
     case "people":

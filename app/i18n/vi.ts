@@ -94,14 +94,18 @@ export const vi = {
     defaultTitle: "Integritas Vũ Legal",
     aboutTitle: "Về Chúng Tôi | Integritas Vũ Legal",
     expertiseTitle: "Chuyên Môn | Integritas Vũ Legal",
-    peopleTitle: "Đội Ngũ | Integritas Vũ Legal",
-    insightsTitle: "Nhận định | Integritas Vũ Legal",
+    // People and Insights titles approved by the Client on 2026-12-07.
+    peopleTitle: "Luật Sư & Cộng Sự | Integritas Vũ Legal",
+    insightsTitle: "Bình Luận Pháp Lý & Kiến Thức Pháp Luật | Integritas Vũ Legal",
     careersTitle: "Cơ Hội Nghề Nghiệp | Integritas Vũ Legal",
     contactTitle: "Liên Hệ | Integritas Vũ Legal",
     experienceTitle: "Kinh nghiệm | Integritas Vũ Legal",
     termsTitle: "Điều khoản sử dụng | Integritas Vũ Legal",
     privacyTitle: "Chính sách bảo mật | Integritas Vũ Legal",
     legalDisclaimerTitle: "Miễn trừ trách nhiệm | Integritas Vũ Legal",
+    // The Client's description of 2026-12-07; "thếm ạnh" in their file corrected to "thế mạnh".
+    aboutDescription:
+      "Integritas Vũ Legal là công ty luật chuyên nghiệp với thế mạnh tranh tụng và tư vấn pháp lý cho doanh nghiệp, nhà đầu tư trong nước, quốc tế và cá nhân.",
   },
   navigation: {
     label: "Điều hướng",
@@ -524,6 +528,15 @@ export const vi = {
   insightsPage: {
     heading: "Nhận định",
     readMore: "Đọc thêm",
+    // From the Client's articles: "Tiếp nối bài viết mở đầu ... chuỗi Legal Insights chuyên
+    // sâu" and "CHUYÊN ĐỀ ĐÀM PHÁN HỢP ĐỒNG". TODO(client): confirm.
+    series: {
+      rootLabel: "Bài viết mở đầu",
+      names: {
+        recovery: "Chuỗi Legal Insights",
+        contractNegotiation: "Chuyên đề đàm phán hợp đồng",
+      },
+    },
     // The Client's Vietnamese "coming soon" notice (15-10 feedback). Their title joins the
     // section name and the status with an en dash, as written.
     comingSoonTitle: "Nhận định Pháp lý – Sắp ra mắt",
@@ -573,6 +586,9 @@ export const vi = {
       {
         photoAlt: "Nguyễn Hà Thanh Vũ",
         name: "NGUYỄN HÀ THANH VŨ",
+        // Search-result description (Client, 2026-12-07).
+        metaDescription:
+          "Luật sư Nguyễn Hà Thanh Vũ – Luật sư Sáng lập và Điều hành Integritas Vũ Legal, có hơn 10 năm kinh nghiệm trong lĩnh vực pháp lý, với thế mạnh về tranh tụng, trọng tài, pháp luật hình sự, doanh nghiệp và đầu tư.",
         role: "Luật sư Điều hành | Integritas Vũ Legal",
         shortRole: "Luật sư điều hành",
         biography: [

@@ -3,9 +3,11 @@ export const en = {
   meta: {
     defaultTitle: "Integritas Vu Legal",
     homeTitle: "Home | Integritas Vu Legal",
-    aboutTitle: "About Us | Integritas Vu Legal",
+    // About and People titles approved by the Client on 2026-12-07
+    // (`Feedbacks/IVL-SEO-tieu-de-mo-ta-can-duyet_07.12.2026_Vu cmt.docx`).
+    aboutTitle: "About Our Boutique Law Firm in Ho Chi Minh City | Integritas Vu Legal",
     expertiseTitle: "Expertise | Integritas Vu Legal",
-    peopleTitle: "People | Integritas Vu Legal",
+    peopleTitle: "The Team | Integritas Vu Legal",
     insightsTitle: "Insights | Integritas Vu Legal",
     careersTitle: "Careers | Integritas Vu Legal",
     contactTitle: "Contact | Integritas Vu Legal",
@@ -13,6 +15,8 @@ export const en = {
     termsTitle: "Terms of Use | Integritas Vu Legal",
     privacyTitle: "Privacy Policy | Integritas Vu Legal",
     legalDisclaimerTitle: "Legal Disclaimer | Integritas Vu Legal",
+    // Search-result description of About. Empty: a clip of the page's first paragraph is used.
+    aboutDescription: "",
   },
   brand: {
     name: "Integritas Vu Legal",
@@ -477,6 +481,10 @@ export const en = {
         // His own address on his profile card (the Client's 12-11 Vietnamese file); the
         // firm's inbox is shown when this is empty.
         email: "vu.nguyen@integritasvulegal.com",
+        // Search-result description of the profile (Client, 2026-12-07). Empty: a clip of
+        // the first biography paragraph is used.
+        metaDescription:
+          "Vu Nguyen (Victor), Founder and Managing Lawyer, has 10+ years of practice in dispute resolution, litigation, arbitration, corporate law, foreign investment, and white-collar crimes.",
         role: "Founder | Managing Lawyer",
         // `shortRole` is what the People index shows; `role` is the full title on the
         // profile page. The Client asked for a short line on the index only.
@@ -502,6 +510,7 @@ export const en = {
         profileName: "",
         titleName: "",
         email: "",
+        metaDescription: "",
         // "Co Founder" is unhyphenated in the Client's text; kept verbatim.
         role: "Co Founder | Ethics, Organisation, Management & Leadership Advisor",
         shortRole: "Special Advisor",
@@ -584,6 +593,17 @@ export const en = {
   insightsPage: {
     heading: "Insights",
     readMore: "Read More",
+    // The list of articles in a series, shown at the end of each of them (Mr Vu's request of
+    // 2026-12-07). Wording taken from the Client's articles: "Building on our introductory
+    // article ... a series of in-depth Legal Insights" and "CONTRACT NEGOTIATION SERIES".
+    // TODO(client): confirm these labels.
+    series: {
+      rootLabel: "Introductory article",
+      names: {
+        recovery: "Legal Insights series",
+        contractNegotiation: "Contract negotiation series",
+      },
+    },
     // Shown in place of articles until the Client publishes any, wording supplied by them.
     comingSoonTitle: "Insights Coming Soon",
     comingSoonBody: [

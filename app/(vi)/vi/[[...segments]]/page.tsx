@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: VietnamesePageProps): Promise
     if (!member) return {};
     return pageMetadata({
       title: `${member.titleName || member.profileName || member.name} | ${dictionary.meta.defaultTitle}`,
-      description: snippet(member.biography[0]),
+      description: member.metaDescription || snippet(member.biography[0]),
       path: `${routes.people}/${member.slug}`,
       locale: "vi",
     });

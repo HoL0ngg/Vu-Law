@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PersonPageProps): Promise<Met
   if (!member) return {};
   return pageMetadata({
     title: `${member.titleName || member.profileName || member.name} | ${en.brand.name}`,
-    description: snippet(member.biography[0]),
+    description: member.metaDescription || snippet(member.biography[0]),
     path: `${routes.people}/${member.slug}`,
     locale: "en",
   });
