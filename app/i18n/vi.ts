@@ -93,7 +93,8 @@ export const vi = {
   meta: {
     defaultTitle: "Integritas Vũ Legal",
     aboutTitle: "Về Chúng Tôi | Integritas Vũ Legal",
-    expertiseTitle: "Chuyên Môn | Integritas Vũ Legal",
+    // Approved by the Client on 2026-12-09 (the SEO report's proposal).
+    expertiseTitle: "Lĩnh Vực Hành Nghề: Tranh Chấp, Giao Dịch | Integritas Vũ Legal",
     // People and Insights titles approved by the Client on 2026-12-07.
     peopleTitle: "Luật Sư & Cộng Sự | Integritas Vũ Legal",
     insightsTitle: "Bình Luận Pháp Lý & Kiến Thức Pháp Luật | Integritas Vũ Legal",

@@ -3,14 +3,14 @@ export const en = {
   meta: {
     defaultTitle: "Integritas Vu Legal",
     homeTitle: "Home | Integritas Vu Legal",
-    // About and People titles approved by the Client on 2026-12-07
+    // About, People, Expertise and Contact titles approved by the Client on 2026-12-07/09
     // (`Feedbacks/IVL-SEO-tieu-de-mo-ta-can-duyet_07.12.2026_Vu cmt.docx`).
     aboutTitle: "About Our Boutique Law Firm in Ho Chi Minh City | Integritas Vu Legal",
-    expertiseTitle: "Expertise | Integritas Vu Legal",
+    expertiseTitle: "Legal Expertise: Disputes & Transactions | Integritas Vu Legal",
     peopleTitle: "The Team | Integritas Vu Legal",
     insightsTitle: "Insights | Integritas Vu Legal",
     careersTitle: "Careers | Integritas Vu Legal",
-    contactTitle: "Contact | Integritas Vu Legal",
+    contactTitle: "Contact Our Lawyers in Vietnam | Integritas Vu Legal",
     experienceTitle: "Experience | Integritas Vu Legal",
     termsTitle: "Terms of Use | Integritas Vu Legal",
     privacyTitle: "Privacy Policy | Integritas Vu Legal",

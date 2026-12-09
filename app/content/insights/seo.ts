@@ -17,8 +17,8 @@ export const articleSeo: Readonly<Record<string, { en?: SeoOverride; vi?: SeoOve
     en: { title: "Provisional Emergency Measures: Conditions And Risks" },
   },
   "cham-dut-hop-dong-lao-dong-dip-cuoi-nam-6-van-de-can-ra-soat": {
-    // TODO(client): "Employer" is singular as written; the headline says "Employers".
-    en: { title: "Year-End Employment Termination: 6 Issues Employer Should Review" },
+    // Mr Vu wrote "Employer"; corrected to "Employers" with the Client's agreement (2026-12-09).
+    en: { title: "Year-End Employment Termination: 6 Issues Employers Should Review" },
     vi: { title: "Chấm Dứt Hợp Đồng Lao Động Cuối Năm: 6 Vấn Đề Doanh Nghiệp Cần Rà Soát" },
   },
   "prevailing-in-litigation-vs-recovering-the-money": {
