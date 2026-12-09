@@ -31,6 +31,15 @@ export const articleSeo: Readonly<Record<string, { en?: SeoOverride; vi?: SeoOve
   "khong-co-hop-dong-giay-chi-co-email-tin-nhan-va-chuyen-khoan-doanh-nghiep-chung": {
     vi: { title: "Không Có Hợp Đồng Giấy: Email, Tin Nhắn, Chuyển Khoản Có Giá Trị Gì?" },
   },
+  "xac-dinh-quyen-yeu-cau-goc-lai-phat-boi-thuong": {
+    // Drafted by us from the article's six section headings at the site owner's request
+    // (the Client left this line blank); approved by the site owner on 2026-12-09.
+    // TODO(client): confirm.
+    vi: {
+      description:
+        "Trước khi khởi kiện đòi nợ, cần xác định đúng quan hệ tranh chấp, chủ thể chịu trách nhiệm, khoản gốc, lãi, phạt vi phạm và bồi thường thiệt hại.",
+    },
+  },
   "thu-tuc-thi-hanh-an-dan-su-va-diem-moi-cua-luat-thi-hanh-an-dan-su-nam-2025": {
     vi: {
       description:
