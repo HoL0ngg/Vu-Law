@@ -1,8 +1,10 @@
 import Link from "next/link";
 import type { Dictionary, Locale } from "../i18n/config";
 import { routePath, type RouteKey } from "../i18n/routes";
+import { ZALO_URL } from "../lib/channels";
 import { isPlaceholder, mailHref, telHref } from "../lib/contact";
 import Brand from "./Brand";
+import SocialLinks from "./SocialLinks";
 
 const footerNavigationRoutes: readonly RouteKey[] = [
   "about",
@@ -58,11 +60,13 @@ export default function SiteFooter({ dictionary, locale }: SiteFooterProps) {
               ? dictionary.footer.telephone
               : <a href={telHref(dictionary.footer.telephone)}>{dictionary.footer.telephone}</a>}
           </p>
+          {ZALO_URL ? <p><a href={ZALO_URL} target="_blank" rel="noopener noreferrer">{dictionary.footer.zaloLabel}</a></p> : null}
           <p>
             {isPlaceholder(dictionary.footer.email)
               ? dictionary.footer.email
               : <a href={mailHref(dictionary.footer.email)}>{dictionary.footer.email}</a>}
           </p>
+          <SocialLinks />
         </section>
         <section>
           <h2>{dictionary.footer.legalTitle}</h2>

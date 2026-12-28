@@ -37,6 +37,20 @@ Trong folder đó để:
 - **Cuối bài bắt buộc có** `THÔNG BÁO PHÁP LÝ VÀ QUYỀN TÁC GIẢ` (hoặc `LEGAL NOTICE AND COPYRIGHT`).
 - Không chèn ảnh hay text box vào trong file Word.
 
+### Hai dòng SEO (bắt buộc từ 28/12/2026)
+Đặt hai dòng này ở **đầu mỗi file Word**, trên tiêu đề bài. Chúng chỉ dùng cho kết quả tìm kiếm Google, không hiện trên trang.
+
+Bản tiếng Việt:
+```
+Tiêu đề SEO: Thưởng Tết có bắt buộc không? Khi nào công ty được giảm?
+Mô tả SEO: Thưởng Tết có bắt buộc không khi công ty kinh doanh khó khăn? Bài viết nêu khi nào được giảm hoặc không chi và cách điều chỉnh quy chế thưởng đúng luật.
+```
+Bản tiếng Anh dùng nhãn `SEO title:` và `SEO description:`.
+
+- Tiêu đề tối đa **60** ký tự, không viết hoa toàn bộ. Mô tả tối đa **155** ký tự, nên từ 140.
+- Thiếu dòng nào hoặc dài quá thì bài **không được đăng**; Issue trên GitHub ghi rõ dòng thiếu hoặc số ký tự.
+- 31 bài đăng trước ngày này đã có sẵn trong `app/content/insights/seo.ts`, sửa lại file Word không cần thêm hai dòng. Nếu thêm thì nội dung trong Word được dùng.
+
 ### Các thao tác thường gặp
 | Muốn | Làm |
 |---|---|

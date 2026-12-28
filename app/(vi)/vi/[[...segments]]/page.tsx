@@ -13,26 +13,28 @@ import PlaceholderPage from "../../../components/PlaceholderPage";
 import { getArticle, hasLocale } from "../../../content/insights";
 import { getVietnameseDictionary, VI_ENABLED, type Dictionary } from "../../../i18n/config";
 import { routes, type RouteKey } from "../../../i18n/routes";
-import { describePage, homeTitle, pageMetadata, snippet, type DescribedPage } from "../../../lib/page-metadata";
+import { pageMetadata } from "../../../lib/page-metadata";
 import { articleMetadata } from "../../../lib/article-metadata";
 
 type VietnamesePageProps = {
   params: Promise<{ segments?: string[] }>;
 };
 
-/** Slug -> the route key, the `meta` entry that names the page, and whether it is a real page. */
-const PAGES: Record<string, { route: RouteKey; meta: keyof Dictionary["meta"]; described?: DescribedPage; placeholder?: boolean }> = {
-  "": { route: "home", meta: "homeTitle", described: "home" },
-  about: { route: "about", meta: "aboutTitle", described: "about" },
-  expertise: { route: "expertise", meta: "expertiseTitle", described: "expertise" },
-  people: { route: "people", meta: "peopleTitle", described: "people" },
-  insights: { route: "insights", meta: "insightsTitle", described: "insights" },
-  careers: { route: "careers", meta: "careersTitle", described: "careers" },
-  contact: { route: "contact", meta: "contactTitle", described: "contact" },
-  experience: { route: "experience", meta: "experienceTitle", placeholder: true },
-  "terms-of-use": { route: "terms", meta: "termsTitle", placeholder: true },
-  "privacy-policy": { route: "privacy", meta: "privacyTitle", placeholder: true },
-  "legal-disclaimer": { route: "legalDisclaimer", meta: "legalDisclaimerTitle", placeholder: true },
+type MetaKey = keyof Dictionary["meta"];
+
+/** Slug -> the route key and the `meta` entries of its title and description. Placeholder pages have no description. */
+const PAGES: Record<string, { route: RouteKey; title: MetaKey; description?: MetaKey; placeholder?: boolean }> = {
+  "": { route: "home", title: "homeTitle", description: "homeDescription" },
+  about: { route: "about", title: "aboutTitle", description: "aboutDescription" },
+  expertise: { route: "expertise", title: "expertiseTitle", description: "expertiseDescription" },
+  people: { route: "people", title: "peopleTitle", description: "peopleDescription" },
+  insights: { route: "insights", title: "insightsTitle", description: "insightsDescription" },
+  careers: { route: "careers", title: "careersTitle", description: "careersDescription" },
+  contact: { route: "contact", title: "contactTitle", description: "contactDescription" },
+  experience: { route: "experience", title: "experienceTitle", placeholder: true },
+  "terms-of-use": { route: "terms", title: "termsTitle", placeholder: true },
+  "privacy-policy": { route: "privacy", title: "privacyTitle", placeholder: true },
+  "legal-disclaimer": { route: "legalDisclaimer", title: "legalDisclaimerTitle", placeholder: true },
 };
 
 export async function generateMetadata({ params }: VietnamesePageProps): Promise<Metadata> {
@@ -47,8 +49,8 @@ export async function generateMetadata({ params }: VietnamesePageProps): Promise
     const member = dictionary.peoplePage.members.find((candidate) => candidate.slug === segments[1]);
     if (!member) return {};
     return pageMetadata({
-      title: `${member.titleName || member.profileName || member.name} | ${dictionary.meta.defaultTitle}`,
-      description: member.metaDescription || snippet(member.biography[0]),
+      title: member.metaTitle,
+      description: member.metaDescription,
       path: `${routes.people}/${member.slug}`,
       locale: "vi",
     });
@@ -56,14 +58,10 @@ export async function generateMetadata({ params }: VietnamesePageProps): Promise
   const page = PAGES[segments.join("/")];
   if (!page) return {};
 
-  // The Client has supplied no Vietnamese titles, so most of these come through the
-  // dictionary merge as the approved English; descriptions are clips of each page's own
-  // copy, Vietnamese where the Client supplied it. The placeholder pages stay out of the
-  // index, as they do in English.
-  // TODO(client): Vietnamese page titles.
+  // The placeholder pages stay out of the index, as they do in English.
   return pageMetadata({
-    title: page.route === "home" ? homeTitle(dictionary) : dictionary.meta[page.meta],
-    description: page.described ? describePage(page.described, dictionary) : undefined,
+    title: dictionary.meta[page.title],
+    description: page.description ? dictionary.meta[page.description] : undefined,
     path: routes[page.route],
     locale: "vi",
     noindex: page.placeholder,

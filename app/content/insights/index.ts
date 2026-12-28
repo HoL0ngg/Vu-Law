@@ -59,20 +59,43 @@ export async function getArticlesFor(locale: Locale): Promise<readonly Article[]
   return (await getArticles()).filter((article) => hasLocale(article, locale));
 }
 
+/** Clips text at a word boundary, preferring a full sentence in the later part of the allowance. */
+function clip(text: string, maxLength: number): string {
+  if (text.length <= maxLength) return text;
+  const head = text.slice(0, maxLength);
+  const sentenceEnd = Math.max(head.lastIndexOf(". "), head.lastIndexOf("? "), head.lastIndexOf("! "));
+  if (sentenceEnd >= maxLength * 0.5) return head.slice(0, sentenceEnd + 1);
+  return `${head.slice(0, maxLength - 1).replace(/\s+\S*$/, "").replace(/[\s,;:–—-]+$/, "")}…`;
+}
+
 /**
- * A short summary for lists and for the meta description: the standfirst when there is one,
- * otherwise the opening paragraph clipped at a word boundary. Nothing is rewritten.
+ * A short summary for lists: the standfirst when there is one, otherwise the opening
+ * paragraph clipped at a word boundary. Nothing is rewritten.
  */
 export function summaryOf(text: ArticleLocale, maxLength = 200): string {
   if (text.subtitle) return text.subtitle;
   const firstParagraph = text.blocks.find((block): block is Extract<ArticleBlock, { type: "p" }> => block.type === "p");
-  const first = firstParagraph?.text ?? "";
-  if (first.length <= maxLength) return first;
-  const head = first.slice(0, maxLength);
-  // Prefer to end on a full sentence, when one finishes in the later part of the allowance.
-  const sentenceEnd = Math.max(head.lastIndexOf(". "), head.lastIndexOf("? "), head.lastIndexOf("! "));
-  if (sentenceEnd >= maxLength * 0.5) return head.slice(0, sentenceEnd + 1);
-  return `${head.replace(/\s+\S*$/, "")}…`;
+  return clip(firstParagraph?.text ?? "", maxLength);
+}
+
+/**
+ * The opening of a series part that only points back to the series' introductory article.
+ * Every such part starts with the same sentence, so it would make their descriptions identical.
+ */
+const SERIES_LEAD = /^(Tiếp nối bài viết mở đầu|Following the introductory article)/;
+
+/** Longest meta description before search results cut it off (the SEO audit counts 160). */
+export const META_DESCRIPTION_MAX = 155;
+
+/**
+ * The default meta description: the standfirst, or else the first paragraph that is not the
+ * shared series lead, clipped to fit a search result. Nothing is rewritten.
+ */
+export function metaSummaryOf(text: ArticleLocale): string {
+  if (text.subtitle) return clip(text.subtitle, META_DESCRIPTION_MAX);
+  const paragraphs = text.blocks.filter((block): block is Extract<ArticleBlock, { type: "p" }> => block.type === "p");
+  const first = paragraphs.find((block) => !SERIES_LEAD.test(block.text)) ?? paragraphs[0];
+  return clip(first?.text ?? "", META_DESCRIPTION_MAX);
 }
 
 /** Calendar date rendered in the reader's language. UTC avoids a one-day shift in some zones. */

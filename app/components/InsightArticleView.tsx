@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Dictionary, Locale } from "../i18n/config";
-import { formatArticleDate, getArticlesFor, summaryOf, type Article, type ArticleBlock, type ArticleLocale } from "../content/insights";
+import { formatArticleDate, getArticlesFor, metaSummaryOf, type Article, type ArticleBlock, type ArticleLocale } from "../content/insights";
+import { relatedArticles } from "../content/insights/related";
 import { seriesFor } from "../content/insights/series";
 import ArticleSeries, { SERIES_ANCHOR } from "./ArticleSeries";
 import { insightPath, routePath } from "../i18n/routes";
@@ -9,6 +10,7 @@ import { breadcrumbJsonLd } from "../lib/structured-data";
 import { seoFor } from "../content/insights/seo";
 import JsonLd from "./JsonLd";
 import PageFrame from "./PageFrame";
+import RelatedArticles from "./RelatedArticles";
 
 type InsightArticleViewProps = {
   dictionary: Dictionary;
@@ -23,7 +25,7 @@ function articleJsonLd(article: Article, text: ArticleLocale, locale: Locale) {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: text.title,
-    description: seoFor(article.slug, locale).description ?? text.metaDescription ?? summaryOf(text, 160),
+    description: text.metaDescription ?? seoFor(article.slug, locale).description ?? metaSummaryOf(text),
     ...(article.coverImage ? { image: article.coverImage } : {}),
     inLanguage: locale === "vi" ? "vi-VN" : "en",
     datePublished: article.publishedAt,
@@ -69,7 +71,9 @@ export default async function InsightArticleView({ dictionary, article, locale =
   if (!text) return null;
   const category = dictionary.insightsPage.cards[article.category].category;
   const sections = toSections(text.blocks);
-  const series = seriesFor(article.slug, await getArticlesFor(locale));
+  const available = await getArticlesFor(locale);
+  const series = seriesFor(article.slug, available);
+  const related = relatedArticles(article, available, series?.entries.map((entry) => entry.article.slug));
   const jsonLd = JSON.stringify(articleJsonLd(article, text, locale)).replace(/</g, "\\u003c");
 
   return (
@@ -156,6 +160,7 @@ export default async function InsightArticleView({ dictionary, article, locale =
           {series ? (
             <ArticleSeries dictionary={dictionary} locale={locale} currentSlug={article.slug} id={series.id} entries={series.entries} />
           ) : null}
+          <RelatedArticles dictionary={dictionary} locale={locale} articles={related} />
         </div>
       </article>
     </PageFrame>

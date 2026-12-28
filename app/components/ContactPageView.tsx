@@ -5,6 +5,7 @@ import { routePath } from "../i18n/routes";
 import PageFrame from "./PageFrame";
 import PageHero from "./PageHero";
 import ContactEnquiryForm from "./ContactEnquiryForm";
+import { LAWYER_LINKEDIN_URL, SOCIAL_CHANNELS, ZALO_URL } from "../lib/channels";
 import { isPlaceholder, mailHref, telHref } from "../lib/contact";
 
 const stagger = (index: number) => ({ "--d": index }) as CSSProperties;
@@ -43,7 +44,12 @@ export default function ContactPageView({ dictionary, locale = "en" }: ContactPa
                   : <a href={mailHref(page.email)}>{page.email}</a>}
               </dd>
             </div>
-            <div><dt>{page.linkedinLabel}</dt><dd>{page.linkedin}</dd></div>
+            {LAWYER_LINKEDIN_URL ? (
+              <div>
+                <dt>{page.linkedinLabel}</dt>
+                <dd><a href={LAWYER_LINKEDIN_URL} target="_blank" rel="noopener noreferrer">{page.lawyerName}</a></dd>
+              </div>
+            ) : null}
           </dl>
           <Link className="text-link" href={routePath("people", locale)}>
             {page.profileCta}<span aria-hidden="true">→</span>
@@ -65,6 +71,11 @@ export default function ContactPageView({ dictionary, locale = "en" }: ContactPa
                   : <a href={telHref(dictionary.footer.telephone)}>{dictionary.footer.telephone}</a>}
               </dd>
             </div>
+            {ZALO_URL ? (
+              <div>
+                <dd><a href={ZALO_URL} target="_blank" rel="noopener noreferrer">{dictionary.footer.zaloLabel}</a></dd>
+              </div>
+            ) : null}
             <div>
               <dd>
                 {isPlaceholder(dictionary.footer.email)
@@ -72,6 +83,11 @@ export default function ContactPageView({ dictionary, locale = "en" }: ContactPa
                   : <a href={mailHref(dictionary.footer.email)}>{dictionary.footer.email}</a>}
               </dd>
             </div>
+            {SOCIAL_CHANNELS.filter(({ name }) => name === "LinkedIn").map(({ name, url }) => (
+              <div key={url}>
+                <dd><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></dd>
+              </div>
+            ))}
           </dl>
         </div>
       </section>

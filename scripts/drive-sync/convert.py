@@ -32,6 +32,12 @@ NUMBERED_PERIOD = re.compile(r"^\d{1,2}\.(?!\d)\s*\S")
 CLOSING_HEADINGS = ("kết luận", "conclusion")
 DIVIDER = re.compile(r"^[_\-–—=*·.\s]{5,}$")
 FOOTNOTE = re.compile(r"^\[\d+\]\s")
+# Two lines the marketing team adds to the Word file for search results. They are read into
+# `seoTitle` / `metaDescription` and never shown on the page.
+SEO_TITLE = re.compile(r"^(?:TIÊU ĐỀ SEO|SEO TITLE)\s*:\s*(.*)$", re.IGNORECASE)
+SEO_DESCRIPTION = re.compile(r"^(?:MÔ TẢ SEO|SEO DESCRIPTION)\s*:\s*(.*)$", re.IGNORECASE)
+SEO_TITLE_MAX = 60
+SEO_DESCRIPTION_MAX = 155
 # Words the site owner asked to be corrected wherever they appear; see corrections.json.
 CORRECTIONS: list[tuple[str, str]] = [
     (unicodedata.normalize("NFC", a), unicodedata.normalize("NFC", b))
@@ -50,6 +56,8 @@ class Converted:
     subtitle: str | None = None
     topic: str | None = None
     kicker: list[str] = field(default_factory=list)
+    seo_title: str | None = None
+    meta_description: str | None = None
     corrections: list[str] = field(default_factory=list)
     source_lines: list[str] = field(default_factory=list)
 
@@ -57,6 +65,10 @@ class Converted:
         out: dict = {"title": self.title}
         if self.subtitle:
             out["subtitle"] = self.subtitle
+        if self.seo_title:
+            out["seoTitle"] = self.seo_title
+        if self.meta_description:
+            out["metaDescription"] = self.meta_description
         if self.kicker:
             out["kicker"] = self.kicker
         if self.topic:
@@ -152,7 +164,34 @@ def convert(docx: Path | bytes) -> Converted:
     return convert_items(items, applied)
 
 
+def take_seo(items: list[tuple]) -> tuple[list[tuple], str | None, str | None]:
+    """The document without its two SEO lines, and what those lines say."""
+    found: dict[str, str] = {}
+    rest = []
+    for it in items:
+        text = it[1] if it[0] != "table" else ""
+        for label, pattern, limit in (("Tiêu đề SEO", SEO_TITLE, SEO_TITLE_MAX), ("Mô tả SEO", SEO_DESCRIPTION, SEO_DESCRIPTION_MAX)):
+            m = pattern.match(text)
+            if not m:
+                continue
+            value = m.group(1).strip()
+            if label in found:
+                raise ConversionError(f"file Word có hai dòng '{label}:'; chỉ để lại một dòng")
+            if not value:
+                raise ConversionError(f"dòng '{label}:' đang để trống; nội dung phải nằm cùng dòng, sau dấu hai chấm")
+            if len(value) > limit:
+                raise ConversionError(f"{label} dài {len(value)} ký tự, tối đa {limit}: {value}")
+            if label == "Tiêu đề SEO" and _is_upper(value):
+                raise ConversionError("Tiêu đề SEO đang viết hoa toàn bộ; hãy viết hoa như câu bình thường")
+            found[label] = value
+            break
+        else:
+            rest.append(it)
+    return rest, found.get("Tiêu đề SEO"), found.get("Mô tả SEO")
+
+
 def convert_items(items: list[tuple], applied: list[str]) -> Converted:
+    items, seo_title, meta_description = take_seo(items)
     if not items or items[0][0] != "p" and items[0][0] != "li":
         raise ConversionError("file Word không bắt đầu bằng tiêu đề bài")
 
@@ -238,6 +277,7 @@ def convert_items(items: list[tuple], applied: list[str]) -> Converted:
         elif not DIVIDER.match(it[1]):
             source.append(it[1])
     return Converted(title=title, blocks=blocks, subtitle=subtitle, topic=topic, kicker=kicker,
+                     seo_title=seo_title, meta_description=meta_description,
                      corrections=applied, source_lines=source)
 
 
@@ -404,4 +444,4 @@ if __name__ == "__main__":
         counts: dict[str, int] = {}
         for b in result.blocks:
             counts[b["type"]] = counts.get(b["type"], 0) + 1
-        print(arg, "->", detect_language(Path(arg).name, result), "|", result.title[:70], "|", counts, "| corrections:", result.corrections)
+        print(arg, "->", detect_language(Path(arg).name, result), "|", result.title[:70], "|", counts, f"| SEO: {len(result.seo_title or '')}/{SEO_TITLE_MAX}, {len(result.meta_description or '')}/{SEO_DESCRIPTION_MAX}", "| corrections:", result.corrections)

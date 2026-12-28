@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { summaryOf, type Article } from "../content/insights";
+import { metaSummaryOf, type Article } from "../content/insights";
 import { insightPath } from "../i18n/routes";
 import type { Locale } from "../i18n/config";
 import { seoFor } from "../content/insights/seo";
@@ -27,12 +27,12 @@ export function articleMetadata(article: Article, locale: Locale): Metadata {
   if (!text) return {};
   const path = insightPath(article.slug, locale);
   const approved = seoFor(article.slug, locale);
-  const description = approved.description ?? text.metaDescription ?? summaryOf(text, 160);
+  const description = text.metaDescription ?? approved.description ?? metaSummaryOf(text);
   // 1200x630 is the shape social networks expect.
   const image = article.coverImage ? coverImageUrl(article.coverImage, 1200, 630, true) : absoluteUrl("/images/logo.png");
 
   return {
-    title: approved.title ?? text.seoTitle ?? articleTitle(text.title, locale),
+    title: text.seoTitle ?? approved.title ?? articleTitle(text.title, locale),
     description,
     alternates: {
       canonical: absoluteUrl(path),

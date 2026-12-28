@@ -7,10 +7,11 @@ import { sendGAEvent } from "@next/third-parties/google";
  * these as key events in GA4 (Admin > Events) to count enquiries:
  * - `generate_lead`: the enquiry form on /contact was accepted by the server,
  * - `phone_click`: a `tel:` link was tapped,
- * - `email_click`: a `mailto:` link was clicked.
+ * - `email_click`: a `mailto:` link was clicked,
+ * - `zalo_click`: the link to the firm's Zalo was tapped.
  * No form content or personal data is sent, only the page and which channel was used.
  */
-export type ContactEvent = "generate_lead" | "phone_click" | "email_click";
+export type ContactEvent = "generate_lead" | "phone_click" | "email_click" | "zalo_click";
 
 export function trackContact(event: ContactEvent, params: Record<string, string> = {}): void {
   try {

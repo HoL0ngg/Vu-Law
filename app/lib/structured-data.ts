@@ -1,10 +1,11 @@
 import type { Dictionary, Locale } from "../i18n/config";
+import { SOCIAL_CHANNELS } from "./channels";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "./site";
 
 /**
  * schema.org data for search engines. Every value comes from facts the Client already
  * supplied and the site shows (name, address, telephone, email); nothing is added that the
- * pages do not say. `sameAs` (social profiles) is left out because the Client has supplied none.
+ * pages do not say. `sameAs` lists the firm's social pages once `SOCIAL_CHANNELS` has any.
  */
 
 /** `0938 170 130` -> `+84938170130`: the international form schema.org and Google ask for. */
@@ -35,6 +36,7 @@ export function organizationJsonLd(dictionary: Dictionary, locale: Locale) {
         streetAddress: footer.officeAddress,
         addressCountry: "VN",
       },
+      ...(SOCIAL_CHANNELS.length ? { sameAs: SOCIAL_CHANNELS.map((channel) => channel.url) } : {}),
     },
     {
       "@context": "https://schema.org",

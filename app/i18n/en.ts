@@ -2,21 +2,34 @@ export const en = {
   locale: "en",
   meta: {
     defaultTitle: "Integritas Vu Legal",
-    homeTitle: "Home | Integritas Vu Legal",
-    // About, People, Expertise and Contact titles approved by the Client on 2026-12-07/09
-    // (`Feedbacks/IVL-SEO-tieu-de-mo-ta-can-duyet_07.12.2026_Vu cmt.docx`).
-    aboutTitle: "About Our Boutique Law Firm in Ho Chi Minh City | Integritas Vu Legal",
-    expertiseTitle: "Legal Expertise: Disputes & Transactions | Integritas Vu Legal",
-    peopleTitle: "The Team | Integritas Vu Legal",
-    insightsTitle: "Insights | Integritas Vu Legal",
-    careersTitle: "Careers | Integritas Vu Legal",
+    // Search-result titles (the whole <title>) and descriptions of the pages, from the SEO file
+    // of 2026-12-28. They replace the ones the Client approved on 2026-12-07/09.
+    homeTitle: "Integritas Vu Legal | Law Firm in Vietnam, Ho Chi Minh City",
+    homeDescription:
+      "Integritas Vu Legal is an independent boutique law firm in Vietnam, based in Ho Chi Minh City, handling disputes and advising businesses and individuals.",
+    aboutTitle: "Boutique Law Firm in Vietnam: About Us | Integritas Vu Legal",
+    aboutDescription:
+      "About Integritas Vu Legal, a boutique law firm in Vietnam: who we are, how we work, and the independent, candid advice we give local and foreign clients.",
+    expertiseTitle: "Dispute Resolution Lawyers in Vietnam | Integritas Vu Legal",
+    expertiseDescription:
+      "Dispute resolution lawyers in Vietnam for court cases, arbitration and enforcement. We also advise on corporate, M&A, real estate and employment matters.",
+    peopleTitle: "Ho Chi Minh City Lawyer and Advisor | Integritas Vu Legal",
+    peopleDescription:
+      "Meet the Integritas Vu Legal team in Ho Chi Minh City, Vietnam: our founder and managing lawyer, and a special advisor on business ethics and management.",
+    insightsTitle: "Vietnam Legal Updates and Insights | Integritas Vu Legal",
+    insightsDescription:
+      "Vietnam legal updates and insights on contracts, disputes, debt recovery, property and employment for businesses, foreign investors and individuals.",
+    careersTitle: "Legal Jobs in Vietnam: Careers | Integritas Vu Legal",
+    careersDescription:
+      "Looking for legal jobs in Vietnam? Integritas Vu Legal welcomes legal assistants and legal interns. See the openings and send us your CV and a short intro.",
     contactTitle: "Contact Our Lawyers in Vietnam | Integritas Vu Legal",
+    contactDescription:
+      "Contact our lawyers in Vietnam about a dispute, transaction or other legal issue. Find our Ho Chi Minh City office address or send a short enquiry online.",
+    // Placeholder pages, not indexed.
     experienceTitle: "Experience | Integritas Vu Legal",
     termsTitle: "Terms of Use | Integritas Vu Legal",
     privacyTitle: "Privacy Policy | Integritas Vu Legal",
     legalDisclaimerTitle: "Legal Disclaimer | Integritas Vu Legal",
-    // Search-result description of About. Empty: a clip of the page's first paragraph is used.
-    aboutDescription: "",
   },
   brand: {
     name: "Integritas Vu Legal",
@@ -475,16 +488,15 @@ export const en = {
         name: "VU NGUYEN (VICTOR)",
         // Rendered on its own line under the name when set.
         nameAlt: "",
-        // Heading on the profile page and name in its <title>, when they differ from `name`.
+        // Heading on the profile page, when it differs from `name`.
         profileName: "",
-        titleName: "",
         // His own address on his profile card (the Client's 12-11 Vietnamese file); the
         // firm's inbox is shown when this is empty.
         email: "vu.nguyen@integritasvulegal.com",
-        // Search-result description of the profile (Client, 2026-12-07). Empty: a clip of
-        // the first biography paragraph is used.
+        // Search-result title and description (SEO file, 2026-12-28).
+        metaTitle: "Vu Nguyen (Victor), Litigation Lawyer | Integritas Vu Legal",
         metaDescription:
-          "Vu Nguyen (Victor), Founder and Managing Lawyer, has 10+ years of practice in dispute resolution, litigation, arbitration, corporate law, foreign investment, and white-collar crimes.",
+          "Vu Nguyen (Victor) is a litigation lawyer in Vietnam with over 10 years of experience in disputes, arbitration, corporate law and foreign investment.",
         role: "Founder | Managing Lawyer",
         // `shortRole` is what the People index shows; `role` is the full title on the
         // profile page. The Client asked for a short line on the index only.
@@ -508,9 +520,11 @@ export const en = {
         name: "DR. TRUC NGUYEN",
         nameAlt: "",
         profileName: "",
-        titleName: "",
         email: "",
-        metaDescription: "",
+        // Search-result title and description (SEO file, 2026-12-28).
+        metaTitle: "Dr Truc Nguyen, Management Advisor | Integritas Vu Legal",
+        metaDescription:
+          "Dr Truc Nguyen advises organisations in Vietnam on business ethics, management and leadership. She holds a PhD in Management from the University of Kent.",
         // "Co Founder" is unhyphenated in the Client's text; kept verbatim.
         role: "Co Founder | Ethics, Organisation, Management & Leadership Advisor",
         shortRole: "Special Advisor",
@@ -539,8 +553,6 @@ export const en = {
     direct: "0938 2020 99",
     // Supplied by the Client, 2026-09-28: his own address, replacing the general inbox.
     email: "vu.nguyen@integritasvulegal.com",
-    // TODO(client): Supply the LinkedIn profile URL.
-    linkedin: "[LinkedIn Profile]",
     profileCta: "VIEW LAWYER PROFILE",
     form: {
       heading: "HOW CAN WE ASSIST?",
@@ -604,6 +616,8 @@ export const en = {
         contractNegotiation: "Contract negotiation series",
       },
     },
+    // Heading of the links to other articles at the end of an article (SEO file, 2026-12-28).
+    relatedTitle: "Related articles",
     // Shown in place of articles until the Client publishes any, wording supplied by them.
     comingSoonTitle: "Insights Coming Soon",
     comingSoonBody: [
@@ -658,6 +672,7 @@ export const en = {
     // Contact firm card and both profile cards. TODO(client): their file left the footer on
     // the old number; this one value feeds all of them, so the footer changes too.
     telephone: "0938 2020 99",
+    zaloLabel: "Zalo",
     email: "contact@integritasvulegal.com",
     legalTitle: "Legal",
     legalLinks: ["Terms of Use", "Privacy Policy", "Legal Disclaimer"],

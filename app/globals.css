@@ -3377,3 +3377,70 @@ html[lang="vi"] .page-hero h1 {
     padding: 24px 20px 12px;
   }
 }
+
+/* --- Related articles and social links (2026-12-28) ------------------------------------ */
+.article-related {
+  margin-top: 64px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(169, 130, 49, 0.45);
+}
+
+.article-related .section-label {
+  margin: 0 0 22px;
+}
+
+.article-related ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  gap: 28px 44px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+}
+
+.article-related a {
+  display: block;
+  color: inherit;
+}
+
+.article-related time {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--gold-deep);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.article-related a span {
+  display: block;
+  font-size: clamp(19px, 1.4vw, 22px);
+  font-weight: 600;
+  line-height: 1.32;
+}
+
+.article-related a:hover span,
+.article-related a:focus-visible span {
+  color: var(--gold-deep);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .article-related ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+.social-links {
+  display: flex;
+  margin-top: 16px;
+  gap: 8px;
+}
+
+.footer-contact .social-links a {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  place-items: center;
+}

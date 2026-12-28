@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import PersonProfileView from "../../../components/PersonProfileView";
 import { en } from "../../../i18n/en";
 import { routes } from "../../../i18n/routes";
-import { pageMetadata, snippet } from "../../../lib/page-metadata";
+import { pageMetadata } from "../../../lib/page-metadata";
 
 type PersonPageProps = { params: Promise<{ person: string }> };
 
@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: PersonPageProps): Promise<Met
   const member = en.peoplePage.members.find((candidate) => candidate.slug === person);
   if (!member) return {};
   return pageMetadata({
-    title: `${member.titleName || member.profileName || member.name} | ${en.brand.name}`,
-    description: member.metaDescription || snippet(member.biography[0]),
+    title: member.metaTitle,
+    description: member.metaDescription,
     path: `${routes.people}/${member.slug}`,
     locale: "en",
   });

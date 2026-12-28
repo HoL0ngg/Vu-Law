@@ -160,6 +160,25 @@ def existing_hand_made_slugs() -> set[str]:
     return slugs
 
 
+def has_approved_seo(slug: str, lang: str) -> bool:
+    """True when `seo.ts` already holds the title and description (articles older than the rule)."""
+    text = (CONTENT_DIR / "seo.ts").read_text(encoding="utf-8")
+    m = re.search(rf'^  "{re.escape(slug)}": {{\n(.*?)^  }},', text, flags=re.M | re.S)
+    return bool(m and re.search(rf"^    {lang}: {{", m.group(1), flags=re.M))
+
+
+def check_seo(slug: str, locales: dict[str, dict]) -> None:
+    """Both SEO lines are required, so a headline in capitals never becomes the search title."""
+    missing = []
+    for lang, locale in sorted(locales.items(), reverse=True):
+        if has_approved_seo(slug, lang):
+            continue
+        name, labels = ("tiếng Việt", ("Tiêu đề SEO", "Mô tả SEO")) if lang == "vi" else ("tiếng Anh", ("SEO title", "SEO description"))
+        missing += [f"'{label}:' ({name})" for label, key in zip(labels, ("seoTitle", "metaDescription")) if key not in locale]
+    if missing:
+        raise ConversionError("thiếu dòng " + ", ".join(missing) + " ở đầu file Word; xem mục 'Hai dòng SEO' trong hướng dẫn")
+
+
 def save_cover(data: bytes, slug: str) -> str:
     from PIL import Image
 
@@ -223,6 +242,7 @@ def publish_folder(folder: SourceFolder, files: list[SourceFile], entry: dict, t
         slug = slugify(base)
         if not slug or slug in taken:
             raise ConversionError(f"đường dẫn '{slug}' đã thuộc về một bài khác trên web; hãy đổi tiêu đề")
+    check_seo(slug, locales)
     cover = save_cover(images[0].fetch(), slug) if images else None
 
     DRIVE_DIR.mkdir(parents=True, exist_ok=True)

@@ -85,28 +85,37 @@ type Scaffold<T> = T extends string
 
 export const vi = {
   locale: "vi",
-  // Page titles (browser tab and search results). Until 2026-12-05 /vi showed the English
-  // titles, so each English page and its Vietnamese twin had the same title. Each one is the
-  // Client's own Vietnamese menu or footer label plus the firm name as the Vietnamese pages
-  // spell it (the hero eyebrow); nothing is written here. TODO(client): longer, more
-  // descriptive titles need the Client's wording.
+  // Page titles (browser tab and search results) and descriptions.
   meta: {
     defaultTitle: "Integritas Vũ Legal",
-    aboutTitle: "Về Chúng Tôi | Integritas Vũ Legal",
-    // Approved by the Client on 2026-12-09 (the SEO report's proposal).
-    expertiseTitle: "Lĩnh Vực Hành Nghề: Tranh Chấp, Giao Dịch | Integritas Vũ Legal",
-    // People and Insights titles approved by the Client on 2026-12-07.
-    peopleTitle: "Luật Sư & Cộng Sự | Integritas Vũ Legal",
-    insightsTitle: "Bình Luận Pháp Lý & Kiến Thức Pháp Luật | Integritas Vũ Legal",
-    careersTitle: "Cơ Hội Nghề Nghiệp | Integritas Vũ Legal",
-    contactTitle: "Liên Hệ | Integritas Vũ Legal",
+    // Search-result titles (the whole <title>) and descriptions of the pages, from the SEO file
+    // of 2026-12-28. They replace the ones the Client approved on 2026-12-07/09.
+    homeTitle: "Integritas Vũ Legal | Công ty luật tranh tụng tại TP.HCM",
+    homeDescription:
+      "Integritas Vũ Legal là công ty luật tại TP.HCM, thế mạnh về tranh tụng, giải quyết tranh chấp và tư vấn pháp lý cho doanh nghiệp, nhà đầu tư và cá nhân.",
+    aboutTitle: "Giới thiệu và triết lý hành nghề | Integritas Vũ Legal",
+    aboutDescription:
+      "Giới thiệu Integritas Vũ Legal, công ty luật tại TP.HCM: giá trị chính trực, cách làm việc và thế mạnh tranh tụng, tư vấn cho doanh nghiệp và cá nhân.",
+    expertiseTitle: "Luật sư tranh tụng & doanh nghiệp | Integritas Vũ Legal",
+    expertiseDescription:
+      "Luật sư tranh tụng đại diện tại Tòa án, trọng tài và thi hành án; tư vấn doanh nghiệp, M&A, bất động sản, lao động. Xem các lĩnh vực và phạm vi dịch vụ.",
+    peopleTitle: "Đội ngũ luật sư và cố vấn tại TP.HCM | Integritas Vũ Legal",
+    peopleDescription:
+      "Đội ngũ luật sư và cố vấn của Integritas Vũ Legal tại TP.HCM: hơn 10 năm kinh nghiệm pháp lý, am hiểu kinh doanh, trực tiếp làm việc với khách hàng.",
+    insightsTitle: "Kiến thức pháp luật, bình luận pháp lý | Integritas Vũ Legal",
+    insightsDescription:
+      "Kiến thức pháp luật và bình luận của luật sư về hợp đồng, công nợ, nhà đất, thừa kế, ly hôn, lao động, giúp doanh nghiệp và cá nhân nhận diện rủi ro.",
+    careersTitle: "Tuyển dụng công ty luật TP.HCM | Integritas Vũ Legal",
+    careersDescription:
+      "Integritas Vũ Legal, công ty luật tại TP.HCM, tuyển dụng trợ lý luật sư và thực tập sinh pháp lý. Xem vị trí đang mở, gửi CV và thư giới thiệu ngắn.",
+    contactTitle: "Liên hệ luật sư tại TP.HCM | Integritas Vũ Legal",
+    contactDescription:
+      "Liên hệ luật sư Integritas Vũ Legal tại TP.HCM để trao đổi về tranh chấp, giao dịch hoặc vấn đề pháp lý. Xem địa chỉ văn phòng và gửi yêu cầu trực tuyến.",
+    // Placeholder pages, not indexed.
     experienceTitle: "Kinh nghiệm | Integritas Vũ Legal",
     termsTitle: "Điều khoản sử dụng | Integritas Vũ Legal",
     privacyTitle: "Chính sách bảo mật | Integritas Vũ Legal",
     legalDisclaimerTitle: "Miễn trừ trách nhiệm | Integritas Vũ Legal",
-    // The Client's description of 2026-12-07; "thếm ạnh" in their file corrected to "thế mạnh".
-    aboutDescription:
-      "Integritas Vũ Legal là công ty luật chuyên nghiệp với thế mạnh tranh tụng và tư vấn pháp lý cho doanh nghiệp, nhà đầu tư trong nước, quốc tế và cá nhân.",
   },
   navigation: {
     label: "Điều hướng",
@@ -538,6 +547,7 @@ export const vi = {
         contractNegotiation: "Chuyên đề đàm phán hợp đồng",
       },
     },
+    relatedTitle: "Bài liên quan",
     // The Client's Vietnamese "coming soon" notice (15-10 feedback). Their title joins the
     // section name and the status with an en dash, as written.
     comingSoonTitle: "Nhận định Pháp lý – Sắp ra mắt",
@@ -587,9 +597,10 @@ export const vi = {
       {
         photoAlt: "Nguyễn Hà Thanh Vũ",
         name: "NGUYỄN HÀ THANH VŨ",
-        // Search-result description (Client, 2026-12-07).
+        // Search-result title and description (SEO file, 2026-12-28).
+        metaTitle: "Luật sư Nguyễn Hà Thanh Vũ | Integritas Vũ Legal",
         metaDescription:
-          "Luật sư Nguyễn Hà Thanh Vũ – Luật sư Sáng lập và Điều hành Integritas Vũ Legal, có hơn 10 năm kinh nghiệm trong lĩnh vực pháp lý, với thế mạnh về tranh tụng, trọng tài, pháp luật hình sự, doanh nghiệp và đầu tư.",
+          "Luật sư Nguyễn Hà Thanh Vũ, sáng lập và điều hành Integritas Vũ Legal, có hơn 10 năm kinh nghiệm về tranh tụng, trọng tài, doanh nghiệp và đầu tư.",
         role: "Luật sư Điều hành | Integritas Vũ Legal",
         shortRole: "Luật sư điều hành",
         biography: [
@@ -605,11 +616,13 @@ export const vi = {
       {
         photoAlt: "TS. Trúc Nguyễn",
         name: "TS. TRÚC NGUYỄN",
-        // Her profile page heading and <title> in the 12-11 file; the People list keeps
-        // "TS. TRÚC NGUYỄN". The Client typed the title as "TS.NGUYỄN" without a space.
+        // Her profile page heading in the 12-11 file; the People list keeps "TS. TRÚC NGUYỄN".
         profileName: "Tiến sĩ NGUYỄN HÀ THANH TRÚC",
-        titleName: "TS. NGUYỄN HÀ THANH TRÚC",
         shortRole: "Cố vấn cấp cao",
+        // Search-result title and description (SEO file, 2026-12-28).
+        metaTitle: "TS. Nguyễn Hà Thanh Trúc | Integritas Vũ Legal",
+        metaDescription:
+          "TS. Nguyễn Hà Thanh Trúc, đồng sáng lập Integritas Vũ Legal, cố vấn về đạo đức, tổ chức, quản trị và lãnh đạo; Tiến sĩ Quản trị, University of Kent.",
         // The Client's text has two spaces around the pipe here; kept as supplied.
         role: "Đồng sáng lập  |  Cố vấn Đạo đức, Tổ chức, Quản trị & Lãnh đạo",
         biography: [
@@ -636,7 +649,6 @@ export const vi = {
     direct: "0938 2020 99",
     // Supplied by the Client 2026-09-28; an address, not language-specific.
     email: "vu.nguyen@integritasvulegal.com",
-    linkedin: "[LinkedIn Profile]",
     profileCta: "XEM HỒ SƠ LUẬT SƯ",
     form: {
       heading: "Quý khách cần trao đổi vấn đề gì?",
@@ -705,6 +717,7 @@ export const vi = {
     officeAddress: "37/16 Trần Đình Xu, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh",
     // See the English footer: 0938 2020 99 since the Client's 12-11 file.
     telephone: "0938 2020 99",
+    zaloLabel: "Zalo",
     email: "contact@integritasvulegal.com",
     legalTitle: "Thông tin pháp lý",
     legalLinks: ["Điều khoản sử dụng", "Chính sách bảo mật", "Miễn trừ trách nhiệm"],
