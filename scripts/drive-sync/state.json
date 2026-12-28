@@ -128,10 +128,10 @@
     },
     "1uQXBpJNGaIJhrsHpJ-oA8JBIW-lJdX50": {
       "name": "2026-12-28",
-      "status": "failed",
+      "status": "published",
       "fingerprint": "7419b522fbd856e40191",
       "date": "2026-12-28",
-      "error": "có hai file Word cùng là tiếng Việt; hãy đặt tên có (VN) và (EN)"
+      "slug": "mua-ban-nha-dat-bang-giay-tay-co-lap-vi-bang-hieu-luc-giao-dich-va-rui-ro-phap"
     }
   }
 }

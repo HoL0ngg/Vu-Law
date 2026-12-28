@@ -336,6 +336,10 @@ VI_LETTERS = set("ăâđêôơưáàảãạắằẳẵặấầẩẫậéè�
 
 def detect_language(file_name: str, c: Converted | None = None) -> str | None:
     upper = file_name.upper()
+    # An exact "(VN)" / "(EN)" tag wins: a title may itself contain "vi", as in "(vi bằng)".
+    tags = set(re.findall(r"\((VN|VI|EN)\)", upper))
+    if tags:
+        return "en" if tags == {"EN"} else "vi"
     if re.search(r"(\(|\b|_)(VN|VI)(\)|\b|_)", upper):
         return "vi"
     if re.search(r"(\(|\b|_)EN(\)|\b|_)", upper):
