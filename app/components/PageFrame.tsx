@@ -1,11 +1,14 @@
 import type { ReactNode } from "react";
 import type { Dictionary, Locale } from "../i18n/config";
 import { routePath } from "../i18n/routes";
+import { ZALO_URL } from "../lib/channels";
+import { siteNameFor } from "../lib/site";
 import { breadcrumbJsonLd } from "../lib/structured-data";
 import JsonLd from "./JsonLd";
 import ScrollFX from "./ScrollFX";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
+import ZaloChat from "./ZaloChat";
 
 type PageFrameProps = {
   children: ReactNode;
@@ -20,6 +23,7 @@ type PageFrameProps = {
 };
 
 export default function PageFrame({ children, dictionary, locale = "en", breadcrumb }: PageFrameProps) {
+  const { form } = dictionary.contactPage;
   // The hero picture is a CSS background, which the browser only finds after the stylesheet;
   // asking for it up front shortens the time to the largest paint. Phones get a 1280 px copy
   // (36 KB instead of 93 KB; same breakpoint as the rule at the end of globals.css), because
@@ -37,6 +41,16 @@ export default function PageFrame({ children, dictionary, locale = "en", breadcr
       <SiteHeader dictionary={dictionary} locale={locale} />
       <main>{children}</main>
       <SiteFooter dictionary={dictionary} locale={locale} />
+      {ZALO_URL ? (
+        <ZaloChat
+          href={ZALO_URL}
+          firmName={siteNameFor(locale)}
+          labels={dictionary.chat}
+          greeting={form.heading}
+          placeholder={form.description}
+          notice={[form.notice[0], form.notice[3]]}
+        />
+      ) : null}
     </>
   );
 }

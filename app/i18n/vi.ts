@@ -693,6 +693,15 @@ export const vi = {
     joinBody: "Nếu bạn quan tâm đến cơ hội nghề nghiệp tại Integritas Vũ Legal, vui lòng gửi CV và thư giới thiệu ngắn đến:",
     careerEmail: "contact@integritasvulegal.com",
   },
+  // Working labels of the chat window, ours. TODO(client): confirm.
+  chat: {
+    open: "Chat qua Zalo",
+    close: "Đóng",
+    send: "TIẾP TỤC TRÊN ZALO",
+    hint: "Tin nhắn sẽ được sao chép và khung chat Zalo của chúng tôi sẽ mở ra. Quý khách vui lòng dán tin nhắn vào đó rồi gửi.",
+    copied: "Tin nhắn đã được sao chép. Quý khách vui lòng dán vào khung chat Zalo rồi gửi.",
+    failed: "Chưa sao chép được tin nhắn. Quý khách vui lòng tự sao chép nội dung ở khung trên và dán vào khung chat Zalo.",
+  },
   footer: {
     navigationTitle: "Điều hướng",
     // Same order as the routes in SiteFooter. The first six labels are the Client's own

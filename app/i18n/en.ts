@@ -649,6 +649,17 @@ export const en = {
     // TODO(client): Supply the Legal Disclaimer page text.
     legalDisclaimer: "Legal Disclaimer",
   },
+  // The chat window (site owner's request, 2026-12-28). Its greeting, field label and notice are
+  // the Client's own words from contactPage.form; the working labels below are ours.
+  // TODO(client): confirm.
+  chat: {
+    open: "Chat on Zalo",
+    close: "Close",
+    send: "CONTINUE ON ZALO",
+    hint: "Your message will be copied and our Zalo chat will open. Please paste the message there and send it.",
+    copied: "Your message has been copied. Please paste it into the Zalo chat and send it.",
+    failed: "Your message could not be copied. Please copy it from the box above and paste it into the Zalo chat.",
+  },
   footer: {
     navigationTitle: "Navigation",
     navigationLinks: ["About", "Expertise", "People", "Insights", "Experience", "Careers", "Contact"],
