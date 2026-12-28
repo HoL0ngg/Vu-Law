@@ -71,6 +71,7 @@ export default async function InsightArticleView({ dictionary, article, locale =
   if (!text) return null;
   const category = dictionary.insightsPage.cards[article.category].category;
   const sections = toSections(text.blocks);
+  const headings = sections.flatMap((section, index) => (section.heading ? [{ id: `section-${index}`, text: section.heading }] : []));
   const available = await getArticlesFor(locale);
   const series = seriesFor(article.slug, available);
   const related = relatedArticles(article, available, series?.entries.map((entry) => entry.article.slug));
@@ -89,11 +90,8 @@ export default async function InsightArticleView({ dictionary, article, locale =
 
       <article className="article-page">
         <header className="article-hero">
-          <div className="about-hero-image" aria-hidden="true" />
-          <div className="about-hero-shade" />
           {/* No reveal classes in the first screen: the headline is usually the largest paint, and
-              waiting for the reveal script delayed it by seconds on phones. It fades in from CSS
-              instead (see "First screen without the reveal script" at the end of globals.css). */}
+              waiting for the reveal script delayed it by seconds on phones. */}
           <div className="article-hero-copy">
             <Link className="article-back" href={routePath("insights", locale)}>
               <span aria-hidden="true">←</span>{dictionary.navigation.insights}
@@ -115,8 +113,17 @@ export default async function InsightArticleView({ dictionary, article, locale =
         </header>
 
         <div className="article-body section-paper">
+          {/* Desktop only (CSS): the article's own headings as links, beside the text. */}
+          {headings.length > 2 ? (
+            <nav className="article-toc" aria-label={text.title}>
+              <ol>
+                {headings.map((heading) => <li key={heading.id}><a href={`#${heading.id}`}>{heading.text}</a></li>)}
+              </ol>
+            </nav>
+          ) : null}
+          <div className="article-text">
           {sections.map((section, sectionIndex) => (
-            <section className={section.heading ? "article-section" : "article-lead"} key={`${sectionIndex}-${section.heading ?? "lead"}`}>
+            <section className={section.heading ? "article-section" : "article-lead"} id={section.heading ? `section-${sectionIndex}` : undefined} key={`${sectionIndex}-${section.heading ?? "lead"}`}>
               {section.heading ? <h2>{section.heading}</h2> : null}
               <div className="article-section-text">
                 {section.blocks.map((block, index) => {
@@ -160,6 +167,7 @@ export default async function InsightArticleView({ dictionary, article, locale =
           {series ? (
             <ArticleSeries dictionary={dictionary} locale={locale} currentSlug={article.slug} id={series.id} entries={series.entries} />
           ) : null}
+          </div>
           <RelatedArticles dictionary={dictionary} locale={locale} articles={related} />
         </div>
       </article>

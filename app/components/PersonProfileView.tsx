@@ -36,10 +36,8 @@ export default function PersonProfileView({ dictionary, member, locale = "en" }:
       ]}
     >
       <section className="profile-hero">
-        <div className="about-hero-image" aria-hidden="true" />
-        <div className="about-hero-shade" />
         <div className="profile-hero-copy">
-          {/* First screen: no reveal classes, it fades in from CSS (end of globals.css). */}
+          {/* First screen: no reveal classes, so it never waits for a script. */}
           <Portrait
             src={member.photo}
             alt={member.photoAlt || page.portraitAlt}

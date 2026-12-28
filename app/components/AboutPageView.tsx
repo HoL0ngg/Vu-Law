@@ -60,9 +60,13 @@ export default function AboutPageView({ dictionary, locale = "en" }: AboutPageVi
         <div className="philosophy-grid">
           {about.philosophy.items.map((item, index) => (
             <article className="principle reveal" key={item.term} style={stagger(index)}>
-              <h3>{item.term}</h3>
-              <p className="principle-descriptor">{item.descriptor}</p>
-              {item.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              <div className="principle-head">
+                <h3>{item.term}</h3>
+                <p className="principle-descriptor">{item.descriptor}</p>
+              </div>
+              <div className="principle-body">
+                {item.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
             </article>
           ))}
         </div>

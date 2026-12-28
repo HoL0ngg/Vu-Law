@@ -34,28 +34,26 @@ export default function ExpertisePageView({ dictionary, locale = "en" }: Experti
         </ul>
       </section>
 
-      {page.areas.map((area, index) => (
+      {page.areas.map((area) => (
         <section
-          className={`practice-area ${index % 2 === 0 ? "section-light" : "section-paper"}`}
+          className="practice-area section-paper"
           id={area.id}
           key={area.id}
         >
-          <div className="practice-area-copy">
-            <h2 className="display-heading reveal-line">{area.name}</h2>
+          <h2 className="display-heading reveal-line">{area.name}</h2>
+          <div className="practice-area-body">
             {area.paragraphs.map((paragraph, i) => (
               <p className="reveal" key={paragraph} style={stagger(i + 1)}>{paragraph}</p>
             ))}
             <Link className="text-link reveal" style={stagger(3)} href={routePath("contact", locale)}>
               {page.areaCta}<span aria-hidden="true">→</span>
             </Link>
-          </div>
-          <div className="practice-area-services">
-            <h3 className="section-label reveal">{page.servicesTitle}</h3>
-            <ul>
-              {area.services.map((service, i) => (
-                <li className="reveal" key={service} style={stagger(i)}>{service}</li>
-              ))}
-            </ul>
+            <div className="practice-area-services">
+              <h3 className="section-label reveal">{page.servicesTitle}</h3>
+              <ul>
+                {area.services.map((service) => <li key={service}>{service}</li>)}
+              </ul>
+            </div>
           </div>
         </section>
       ))}

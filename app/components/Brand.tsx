@@ -11,9 +11,9 @@ export default function Brand({ alt, size = "sm", preload = false }: BrandProps)
     <span className={`mark mark--${size}`}>
       <Image
         className="brand-logo"
-        src="/images/logo.png"
+        src="/images/logo-mark.png"
         alt={alt}
-        width={480}
+        width={440}
         height={410}
         sizes={size === "lg" ? "190px" : "100px"}
         preload={preload}

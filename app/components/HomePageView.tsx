@@ -1,10 +1,11 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import Link from "next/link";
 import type { Dictionary, Locale } from "../i18n/config";
 import { formatArticleDate, getArticlesFor } from "../content/insights";
 import { aboutAnchorPath, insightPath, personPath, routePath } from "../i18n/routes";
 import { organizationJsonLd } from "../lib/structured-data";
 import ArticleArt from "./ArticleArt";
+import HeroPhoto from "./HeroPhoto";
 import JsonLd from "./JsonLd";
 import PageFrame from "./PageFrame";
 import ReadingBand from "./ReadingBand";
@@ -30,17 +31,17 @@ export default async function HomePageView({ dictionary, locale = "en" }: HomePa
   return (
     <PageFrame dictionary={dictionary} locale={locale}>
       <JsonLd data={organizationJsonLd(dictionary, locale)} />
-      <section className="hero" data-hero>
-        <div className="hero-image" data-hero-image />
-        <div className="hero-shade" />
-        <div className="hero-columns" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </div>
+      <section className="hero">
+        <HeroPhoto phones />
+        <div className="hero-image" aria-hidden="true" />
         <div className="hero-copy">
           <p className="eyebrow hero-eyebrow">{home.hero.eyebrow}</p>
-          <h1>{home.hero.title}</h1>
+          {/* One sentence of the slogan per line. */}
+          <h1>
+            {home.hero.title.split(/(?<=\.)\s+/).map((sentence, index) => (
+              <Fragment key={sentence}>{index ? " " : null}<span>{sentence}</span></Fragment>
+            ))}
+          </h1>
           {/* The first paragraph leads the page; the others continue in the band below the
               hero. Both come from the same list, so a paragraph added later is never lost. */}
           <p className="hero-lead">{leadParagraph}</p>
@@ -55,15 +56,14 @@ export default async function HomePageView({ dictionary, locale = "en" }: HomePa
         </div>
       </section>
 
-      <ReadingBand paragraphs={heroRest} />
+      <ReadingBand paragraphs={heroRest} tone="paper" />
 
-      <section className="introduction section-dark">
-        <div className="orb" data-parallax aria-hidden="true" />
+      <section className="introduction section-paper">
         <div className="introduction-heading">
           <p className="eyebrow reveal">{home.introduction.eyebrow}</p>
           <h2 className="display-heading reveal-line">
             {home.introduction.titleLines[0]}<br />
-            <em>{home.introduction.titleLines[1]}</em>
+            {home.introduction.titleLines[1]}
           </h2>
         </div>
         <div className="introduction-copy reveal" style={stagger(2)}>
@@ -74,12 +74,13 @@ export default async function HomePageView({ dictionary, locale = "en" }: HomePa
         </div>
       </section>
 
-      <section className="approach-banner">
-        <div className="approach-image" data-parallax aria-hidden="true" />
-        <div className="approach-overlay" />
+      <section className="approach-banner section-dark">
         <div className="approach-copy">
           <p className="eyebrow reveal">{home.approach.eyebrow}</p>
-          <h2 className="reveal-line" style={stagger(1)}>{home.approach.title}</h2>
+          <h2 className="reveal-line" style={stagger(1)}>
+            {/* Lines break only after a dash, never inside "Chiến Lược" or before a dash. */}
+            {home.approach.title.replace(/(?<!—) /g, "\u00a0")}
+          </h2>
           <p className="reveal" style={stagger(2)}>{home.approach.statement}</p>
           <Link className="text-link reveal" style={stagger(3)} href={aboutAnchorPath("approach", locale)}>
             {home.approach.cta}<span aria-hidden="true">→</span>
@@ -87,7 +88,7 @@ export default async function HomePageView({ dictionary, locale = "en" }: HomePa
         </div>
       </section>
 
-      <section className="expertise-section section-light">
+      <section className="expertise-section section-paper">
         <div className="section-heading-row">
           <h2 className="display-heading reveal-line">{home.expertise.heading}</h2>
         </div>
@@ -111,7 +112,7 @@ export default async function HomePageView({ dictionary, locale = "en" }: HomePa
         </div>
       </section>
 
-      <section className="insights-section section-paper">
+      <section className="insights-section section-light">
         <div className="section-heading-row">
           <h2 className="display-heading reveal-line">{home.insights.heading}</h2>
           <Link className="text-link reveal" href={routePath("insights", locale)}>
@@ -155,7 +156,7 @@ export default async function HomePageView({ dictionary, locale = "en" }: HomePa
         )}
       </section>
 
-      <section className="people-section section-dark">
+      <section className="people-section section-paper">
         <Portrait
           className="reveal-zoom"
           src={lead.photo}
@@ -171,6 +172,7 @@ export default async function HomePageView({ dictionary, locale = "en" }: HomePa
           </div>
           <h3 className="display-heading reveal-line">
             {leadName}
+            {leadAlias.length ? " " : null}
             {leadAlias.length ? <span className="people-alias">{leadAlias.join(" ")}</span> : null}
           </h3>
           <p className="reveal">{home.people.role}</p>

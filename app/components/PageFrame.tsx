@@ -24,16 +24,9 @@ type PageFrameProps = {
 
 export default function PageFrame({ children, dictionary, locale = "en", breadcrumb }: PageFrameProps) {
   const { form } = dictionary.contactPage;
-  // The hero picture is a CSS background, which the browser only finds after the stylesheet;
-  // asking for it up front shortens the time to the largest paint. Phones get a 1280 px copy
-  // (36 KB instead of 93 KB; same breakpoint as the rule at the end of globals.css), because
-  // the photograph is the largest paint on most pages.
 
   return (
     <>
-      {/* React places these in <head>. */}
-      <link rel="preload" as="image" href="/images/courthouse-hero-1280.webp" media="(max-width: 900px)" fetchPriority="high" />
-      <link rel="preload" as="image" href="/images/courthouse-hero.webp" media="(min-width: 901px)" fetchPriority="high" />
       {breadcrumb?.length ? (
         <JsonLd data={breadcrumbJsonLd([{ name: dictionary.navigation.home, path: routePath("home", locale) }, ...breadcrumb])} />
       ) : null}

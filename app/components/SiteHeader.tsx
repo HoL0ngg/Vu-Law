@@ -49,9 +49,8 @@ export default function SiteHeader({ dictionary, locale }: SiteHeaderProps) {
     };
   }, [menuOpen]);
 
-  // data-menu-open tells ScrollFX not to slide the header away while the menu is open.
   return (
-    <header className="nav" ref={headerRef} data-menu-open={menuOpen ? "" : undefined}>
+    <header className="nav" ref={headerRef}>
       <Link className="brand-link" href={routePath("home", locale)} onClick={() => setMenuOpen(false)}>
         <Brand alt={dictionary.brand.logoAlt} preload />
       </Link>

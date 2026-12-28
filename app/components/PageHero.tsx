@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import HeroPhoto from "./HeroPhoto";
 
 type PageHeroProps = {
   title: string;
@@ -16,9 +17,10 @@ type PageHeroProps = {
 };
 
 /**
- * Shared page head for the inner pages: the navy + columns treatment, the heading at the
- * bottom left and, on the right, the lead paragraph and the page's links. Pages with more
- * than one opening paragraph pass the first one here and the rest to `ReadingBand`.
+ * Shared page head for the inner pages: the heading, the lead paragraph and the page's links
+ * on navy, with the columns photograph as a clean strip down the right side (wide screens
+ * only). Pages with more than one opening paragraph pass the first one here and the rest to
+ * `ReadingBand`.
  */
 export default function PageHero({ title, openingTitle, paragraphs = [], children, compact = false, view }: PageHeroProps) {
   /* Short page labels are Title Case; the long ones are the Client's own sentences in
@@ -30,11 +32,10 @@ export default function PageHero({ title, openingTitle, paragraphs = [], childre
 
   return (
     <section className={`about-hero page-hero ${longTitle ? "page-hero--long" : "page-hero--short"}${compact ? " page-hero--compact" : ""}${hasLead ? "" : " page-hero--solo"}${view ? ` page-hero--view-${view}` : ""}`}>
+      <HeroPhoto />
       <div className="about-hero-image" aria-hidden="true" />
-      <div className="about-hero-shade" />
       <div className="about-hero-copy">
-        {/* No reveal classes here: the first thing on a page must not wait for a script. It
-            fades in from CSS instead (see "Reading layout" at the end of globals.css). */}
+        {/* No reveal classes here: the first thing on a page must not wait for a script. */}
         <h1>{title}</h1>
         {hasLead && (
           <div className="about-opening">
