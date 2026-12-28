@@ -125,6 +125,13 @@
       "fingerprint": "0d61a4d9da730d28e698",
       "date": "2026-12-23",
       "slug": "tranh-chap-dat-coc-trong-giao-dich-dan-su-va-thuong-mai-co-che-phat-coc-boi"
+    },
+    "1uQXBpJNGaIJhrsHpJ-oA8JBIW-lJdX50": {
+      "name": "2026-12-28",
+      "status": "failed",
+      "fingerprint": "7419b522fbd856e40191",
+      "date": "2026-12-28",
+      "error": "có hai file Word cùng là tiếng Việt; hãy đặt tên có (VN) và (EN)"
     }
   }
 }
