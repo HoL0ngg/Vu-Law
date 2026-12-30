@@ -132,6 +132,13 @@
       "fingerprint": "7419b522fbd856e40191",
       "date": "2026-12-28",
       "slug": "mua-ban-nha-dat-bang-giay-tay-co-lap-vi-bang-hieu-luc-giao-dich-va-rui-ro-phap"
+    },
+    "1wAxX0ccMVZYBsPE6yznbB8kKc6pIaCAx": {
+      "name": "2026-12-30",
+      "status": "failed",
+      "fingerprint": "bc070d28ee2502bf0805",
+      "date": "2026-12-30",
+      "error": "thiếu phần 'THÔNG BÁO PHÁP LÝ VÀ QUYỀN TÁC GIẢ' / 'LEGAL NOTICE AND COPYRIGHT' ở cuối bài"
     }
   }
 }
