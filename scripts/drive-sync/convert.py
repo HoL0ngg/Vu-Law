@@ -22,7 +22,7 @@ from xml.etree import ElementTree as ET
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 HERE = Path(__file__).resolve().parent
 
-NOTICE_HEADINGS = ("THÔNG BÁO PHÁP LÝ VÀ QUYỀN TÁC GIẢ", "LEGAL NOTICE AND COPYRIGHT")
+NOTICE_HEADINGS = ("THÔNG BÁO PHÁP LÝ VÀ QUYỀN TÁC GIẢ", "LEGAL NOTICE AND COPYRIGHT", "LEGAL AND COPYRIGHT NOTICE")
 TOPIC_PREFIX = re.compile(r"^(CHỦ ĐỀ|TOPIC)\s*\d+", re.IGNORECASE)
 NUMBERED_HEADING = re.compile(r"^\d{1,2}\s*\|\s*\S")
 SUB_HEADING = re.compile(r"^\d+\.\d+\.\s")
