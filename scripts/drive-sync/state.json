@@ -139,6 +139,13 @@
       "fingerprint": "bc070d28ee2502bf0805",
       "date": "2026-12-30",
       "slug": "ben-vay-khong-thuc-hien-nghia-vu-tra-no-ben-cho-vay-co-duoc-tu-xu-ly-tai-san"
+    },
+    "1CUehSeNWIqZUSKJgMNWwtCfsrWC4Rc9e": {
+      "name": "2026-12-31",
+      "status": "failed",
+      "fingerprint": "e89f6440b60ed2f7463e",
+      "date": "2026-12-31",
+      "error": "thiếu dòng 'Tiêu đề SEO:' (tiếng Việt), 'Mô tả SEO:' (tiếng Việt), 'SEO title:' (tiếng Anh), 'SEO description:' (tiếng Anh) ở đầu file Word; xem mục 'Hai dòng SEO' trong hướng dẫn"
     }
   }
 }
